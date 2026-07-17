@@ -12,7 +12,7 @@ class Vendor(models.Model):
 
 class Document(models.Model):
     vendor = models.ForeignKey(Vendor, related_name='documents', on_delete=models.CASCADE)
-    file_name = models.CharField(max_length=255)
+    file = models.FileField(upload_to='documents/')
     document_type = models.CharField(max_length=100)
     status = models.CharField(max_length=50, default='uploaded') # uploaded, ocr_processed, ai_evaluated
     extracted_text = models.TextField(blank=True, null=True)
